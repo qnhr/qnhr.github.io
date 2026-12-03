@@ -77,9 +77,8 @@ p {
   gap: var(--first-date-gap);
 }
 
-.entry__date {
+.entry__datetime {
   justify-self: start;
-  width: 7.25em;
   white-space: nowrap;
   font-family: "Jost", sans-serif;
   font-size: inherit;
@@ -88,9 +87,19 @@ p {
   letter-spacing: 0.24em;
 }
 
-.entry__date time {
+.entry__datetime time {
+  display: flex;
+  gap: calc(24 * var(--unit));
   position: relative;
   top: 0.0625em;
+}
+
+.entry__date {
+  width: 7.25em;
+}
+
+.entry__time {
+  width: 3.4375em;
 }
 
 .entry__body {
@@ -120,7 +129,7 @@ p {
     width: 100%;
   }
 
-  .entry__date {
+  .entry__datetime {
     justify-self: center;
   }
 
