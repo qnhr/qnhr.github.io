@@ -1,0 +1,150 @@
+:root {
+  font-size: 62.5%;
+  --background: #161616;
+  --foreground: #e8e8e8;
+  --unit: 1px;
+  --type-size: 1.6rem;
+  --space: calc(80 * var(--unit));
+  --date-gap: calc(32 * var(--unit));
+  --first-date-gap: calc(36 * var(--unit));
+  --rail-width: 218px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.site-page {
+  min-height: 100vh;
+  padding: var(--space) 0 var(--space) var(--rail-width);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-size: var(--type-size);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.site-logo,
+.site-copyright {
+  position: fixed;
+  z-index: 1;
+  line-height: 0;
+}
+
+.site-logo {
+  left: var(--space);
+  top: var(--space);
+  width: 133.619px;
+}
+
+.site-copyright {
+  left: 126px;
+  bottom: 48.48px;
+  width: calc(45.6027 * var(--unit));
+}
+
+.site-logo img,
+.site-copyright img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.entry-list {
+  display: grid;
+  gap: var(--space);
+  width: 320px;
+  margin-inline: auto;
+}
+
+.entry {
+  display: grid;
+  gap: var(--date-gap);
+}
+
+.entry:first-child {
+  gap: var(--first-date-gap);
+}
+
+.entry__date {
+  justify-self: start;
+  width: 7.25em;
+  white-space: nowrap;
+  font-family: "Jost", sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.24em;
+}
+
+.entry__date time {
+  position: relative;
+  top: 0.0625em;
+}
+
+.entry__body {
+  line-height: 2;
+  letter-spacing: 0.02em;
+  text-align: justify;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+.entry__body p {
+  /* 行末の字間を除き、Figmaと同じ文字数で折り返す。 */
+  margin-inline-end: -0.02em;
+}
+
+@media (width < 768px) {
+  :root {
+    --unit: calc(100vw / 390);
+    --type-size: calc(4.102564vw);
+  }
+
+  .site-page {
+    padding: calc(200.56 * var(--unit)) calc(40 * var(--unit)) calc(48.48 * var(--unit));
+  }
+
+  .entry-list {
+    width: 100%;
+  }
+
+  .entry__date {
+    justify-self: center;
+  }
+
+  .site-logo {
+    --shrink: 0;
+    --turn: 0;
+    /* ロゴの中心を初期 (195, 100.28)、縮小 (195, 29)、固定 (17, 48) に合わせる。 */
+    --shift-x: calc(-178 * var(--unit) * var(--turn));
+    --shift-y: calc((-71.28 * var(--shrink) + 19 * var(--turn)) * var(--unit));
+    position: absolute;
+    left: 50%;
+    width: calc(100.214 * var(--unit));
+    transform: translateX(-50%) translate3d(var(--shift-x), var(--shift-y), 0)
+      rotate(calc(-90deg * var(--turn)))
+      scale(calc(1 + (64 / 100.214 - 1) * var(--shrink)), calc(1 + (26 / 40.56 - 1) * var(--shrink)));
+    pointer-events: none;
+  }
+
+  .site-logo[data-scroll-linked] {
+    position: fixed;
+  }
+
+  .site-copyright {
+    position: static;
+    margin: calc(247.44 * var(--unit)) auto 0;
+  }
+}
