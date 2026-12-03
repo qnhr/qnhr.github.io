@@ -106,6 +106,8 @@ p {
   line-height: 2;
   letter-spacing: 0.02em;
   text-align: justify;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
   line-break: strict;
   overflow-wrap: break-word;
 }
