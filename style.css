@@ -7,7 +7,7 @@
   --space: calc(80 * var(--unit));
   --date-gap: calc(32 * var(--unit));
   --first-date-gap: calc(36 * var(--unit));
-  --rail-width: 218px;
+  --rail-width: 240px;
 }
 
 * {
@@ -45,16 +45,39 @@ p {
 .site-logo {
   left: var(--space);
   top: var(--space);
-  width: 133.619px;
+  width: 160px;
+  height: 76.9662px;
+}
+
+.site-logo svg {
+  position: absolute;
+  display: block;
+  width: calc(var(--part-width) * var(--unit));
+  height: auto;
+}
+
+.site-logo__identity {
+  --part-width: 156.043;
+  --logo-x: -1.484;
+  --logo-y: 96.928;
+  left: 0;
+  top: 0;
+}
+
+.site-logo__drift {
+  --part-width: 85.5041;
+  --logo-x: 27.937;
+  --logo-y: 124.275;
+  left: 74.4959px;
+  top: 41.101px;
 }
 
 .site-copyright {
-  left: 126px;
+  left: 130.699px;
   bottom: 48.48px;
   width: calc(45.6027 * var(--unit));
 }
 
-.site-logo img,
 .site-copyright img {
   display: block;
   width: 100%;
@@ -124,7 +147,7 @@ p {
   }
 
   .site-page {
-    padding: calc(200.56 * var(--unit)) calc(40 * var(--unit)) calc(48.48 * var(--unit));
+    padding: calc(217.725 * var(--unit)) calc(40 * var(--unit)) calc(48.48 * var(--unit));
   }
 
   .entry-list {
@@ -136,18 +159,22 @@ p {
   }
 
   .site-logo {
-    --shrink: 0;
-    --turn: 0;
-    /* ロゴの中心を初期 (195, 100.28)、縮小 (195, 29)、固定 (17, 48) に合わせる。 */
-    --shift-x: calc(-178 * var(--unit) * var(--turn));
-    --shift-y: calc((-71.28 * var(--shrink) + 19 * var(--turn)) * var(--unit));
+    --logo-scale: 0.75;
+    --logo-angle: 0deg;
     position: absolute;
     left: 50%;
-    width: calc(100.214 * var(--unit));
-    transform: translateX(-50%) translate3d(var(--shift-x), var(--shift-y), 0)
-      rotate(calc(-90deg * var(--turn)))
-      scale(calc(1 + (64 / 100.214 - 1) * var(--shrink)), calc(1 + (26 / 40.56 - 1) * var(--shrink)));
+    top: 0;
+    width: 0;
+    height: 0;
     pointer-events: none;
+  }
+
+  .site-logo svg {
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%)
+      translate(calc(var(--logo-x) * var(--unit)), calc(var(--logo-y) * var(--unit)))
+      rotate(var(--logo-angle)) scale(var(--logo-scale));
   }
 
   .site-logo[data-scroll-linked] {
