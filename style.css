@@ -75,9 +75,9 @@ p {
 }
 
 .site-copyright {
-  left: 130.699px;
-  bottom: 48.48px;
-  width: calc(45.6027 * var(--unit));
+  left: 116px;
+  bottom: 48.3521px;
+  width: calc(88 * var(--unit));
 }
 
 .site-copyright img {
