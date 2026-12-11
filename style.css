@@ -49,15 +49,16 @@ p {
   height: 76.9662px;
 }
 
-.site-logo svg {
+.site-logo img {
   position: absolute;
   display: block;
   width: calc(var(--part-width) * var(--unit));
-  height: auto;
+  height: calc(var(--part-height) * var(--unit));
 }
 
 .site-logo__identity {
   --part-width: 156.043;
+  --part-height: 45.1397;
   --logo-x: -1.484;
   --logo-y: 96.928;
   left: 0;
@@ -66,6 +67,7 @@ p {
 
 .site-logo__drift {
   --part-width: 85.5041;
+  --part-height: 35.8652;
   --logo-x: 27.937;
   --logo-y: 124.275;
   left: 74.4959px;
@@ -169,7 +171,7 @@ p {
     pointer-events: none;
   }
 
-  .site-logo svg {
+  .site-logo img {
     left: 0;
     top: 0;
     transform: translate(-50%, -50%)
