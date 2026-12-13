@@ -40,7 +40,7 @@
         <ul>
           <li>ドメインを取得し、apexにAレコード4件、wwwにアカウント名.github.ioへのCNAMEを設定</li>
           <li>GitHub PagesのCustom domainにドメインを設定</li>
-          <li>アカウント側のドメイン検証用に、TXTレコード _github-pages-challenge-ドメイン名 を追加</li>
+          <li>アカウント側のドメイン検証用に、TXTレコード _github-pages-challenge-アカウント名 を追加</li>
           <li>DNSはGoogleやCloudflareなど公開の確認先では正しく引けて、HTTPでもサイトは表示できた。でもGitHub側だけ「InvalidDNSError」と「TXT recordが見つからない」が続いた</li>
           <li>Custom domainのRemove＆入れ直し、Check againでも解消せず</li>
           <li>GitHubの推奨構成に合わせて、apexにAAAAレコード4件も追加。ただ、それでもすぐには通らなかった</li>
