@@ -142,6 +142,16 @@ p {
   margin-inline-end: -0.02em;
 }
 
+.entry__body ul {
+  margin-block: 1em;
+  padding-inline-start: 1.5em;
+  list-style-type: disc;
+}
+
+.entry__body li + li {
+  margin-block-start: 0.5em;
+}
+
 @media (width < 768px) {
   :root {
     --unit: calc(100vw / 390);
