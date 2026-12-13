@@ -146,6 +146,7 @@ p {
   margin-block: 1em;
   padding-inline-start: 0;
   list-style: none;
+  text-align: left;
 }
 
 .entry__body ul > li {
@@ -157,6 +158,7 @@ p {
   content: "";
   position: absolute;
   inset-inline-start: 0.5em;
+  inset-block-start: 1em;
   inset-block-start: 0.5lh;
   width: 0.375em;
   height: 0.375em;
