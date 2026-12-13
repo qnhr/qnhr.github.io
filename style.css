@@ -144,8 +144,28 @@ p {
 
 .entry__body ul {
   margin-block: 1em;
+  padding-inline-start: 0;
+}
+
+.entry__body ul > li {
+  position: relative;
   padding-inline-start: 1.5em;
-  list-style-type: disc;
+}
+
+.entry__body ul > li::marker {
+  content: "";
+}
+
+.entry__body ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.5em;
+  inset-block-start: 0.5lh;
+  width: 0.375em;
+  height: 0.375em;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .entry__body li + li {
