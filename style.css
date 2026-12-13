@@ -145,15 +145,12 @@ p {
 .entry__body ul {
   margin-block: 1em;
   padding-inline-start: 0;
+  list-style: none;
 }
 
 .entry__body ul > li {
   position: relative;
   padding-inline-start: 1.5em;
-}
-
-.entry__body ul > li::marker {
-  content: "";
 }
 
 .entry__body ul > li::before {
