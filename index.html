@@ -21,20 +21,37 @@
 </head>
 
 <body class="site-page">
-  <header>
+  <header class="site-header">
     <h1 class="site-logo">
-      <img class="site-logo__identity" src="./assets/site-logo.svg#identity-view" alt="identity drift">
-      <img class="site-logo__drift" src="./assets/site-logo.svg#drift-view" alt="">
+      <a href="./">
+        <img class="site-logo__identity" src="./assets/site-logo.svg#identity-view" alt="identity drift">
+        <img class="site-logo__drift" src="./assets/site-logo.svg#drift-view" alt="">
+      </a>
     </h1>
+    <!-- 年まとめページでのみ、次の戻るリンクを有効にする。 -->
+    <!--
+    <a class="back-link" href="./" aria-label="トップページへ戻る">
+      <img src="./assets/arrow-left.svg" alt="">
+      <img src="./assets/arrow-left-small.svg" alt="">
+    </a>
+    -->
+    <!-- 初回の年別切り出し時に全ページで有効にする。表示中の年だけを span にし、
+         他の年には <a href="./">2027</a> や <a href="./2026.html">2026</a> を使う。 -->
+    <!--
+    <nav class="year-menu" aria-label="年別アーカイブ">
+      <span aria-current="page">2026</span>
+    </nav>
+    -->
   </header>
   <main class="entry-list">
+    <h2 class="month-title" id="2026-12">2026.12</h2>
     <article class="entry" id="entry-2026-12-13-1404">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-13T14:04:00+09:00">
-          <span class="entry__date">2026.12.13</span>
+          <span class="entry__date">12.13</span>
           <span class="entry__time">14:04</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>備忘録として、ドメイン取得から設定完了までの流れをメモ。</p>
         <ul>
@@ -51,112 +68,112 @@
       </div>
     </article>
     <article class="entry" id="entry-2026-12-12-2346">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-12T23:46:00+09:00">
-          <span class="entry__date">2026.12.12</span>
+          <span class="entry__date">12.12</span>
           <span class="entry__time">23:46</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>GitHubページへのドメイン設定がなかなか通らず、もしや別の要因かとモヤモヤしていたが無事完了。単にDNS浸透にきっちり24時間かかっただけ。</p>
         <p>実は中華街の同發で食事中にMuseさんからの経過チェック連絡を受け、その場でさっと手続き完了したのだった。進行役のMuseさんに感謝。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-10-2157">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-10T21:57:00+09:00">
-          <span class="entry__date">2026.12.10</span>
+          <span class="entry__date">12.10</span>
           <span class="entry__time">21:57</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>iOSでヘルスケアの共有が上手くいかず、3日ほど悩んだもののやっと解決した。原因はFaceTimeの設定に電話番号だけでなくメアドが登録されてるか否かというだけ。FaceTimeやiMessageにはAppleアカウント（メアド）が入ってるものと思っていたので盲点だった。これは引っかかる人多いのでは、という感じ。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-10-1458">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-10T14:58:00+09:00">
-          <span class="entry__date">2026.12.10</span>
+          <span class="entry__date">12.10</span>
           <span class="entry__time">14:58</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>iPad mini 8を購入。6から5年ぶりだけど買い替えて正解だった。レビューなどを読んで想像していた以上に、薄さと軽さが際立つ。動画やKindleを持って見るときにこの差は馬鹿にできない。また以前の6はメモリが最小の64GBだったけど、今回は一声奮発して256GB。厳しかったiPadOS 27も8ではヌルヌル動く。今まで以上に使い勝手が上がったので積極的に使っていこう。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-06-2140">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-06T21:40:00+09:00">
-          <span class="entry__date">2026.12.06</span>
+          <span class="entry__date">12.06</span>
           <span class="entry__time">21:40</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>Appleストアで初めてiPhone Duoをさわった。思った以上に開閉が滑らかで質感もとてもよかった。これが20万円台なら欲しかったけど、36万は流石にちょっとアレだ。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-06-1058">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-06T10:58:00+09:00">
-          <span class="entry__date">2026.12.06</span>
+          <span class="entry__date">12.06</span>
           <span class="entry__time">10:58</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>摂生ダイエット、今朝ついにギリギリながら55kg台をマークした。このペースでもう少しがんばろう。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-05-1044">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-05T10:44:00+09:00">
-          <span class="entry__date">2026.12.05</span>
+          <span class="entry__date">12.05</span>
           <span class="entry__time">10:44</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>これはMuseさんに頼んで更新＆プッシュしてもらったテキストです。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-05-0943">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-05T09:43:00+09:00">
-          <span class="entry__date">2026.12.05</span>
+          <span class="entry__date">12.05</span>
           <span class="entry__time">09:43</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>まずはモバイルからの更新が可能になったので、もう少しページ自体に手を入れていきたい。あとドメイン登録もしたいし、Museからの接続も試したい。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-03-1756">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-03T17:56:00+09:00">
-          <span class="entry__date">2026.12.03</span>
+          <span class="entry__date">12.03</span>
           <span class="entry__time">17:56</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>iPhoneからCodex経由でリポジトリに接続して更新をテスト。さて、どうでしょうか…</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-03-1647">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-03T16:47:00+09:00">
-          <span class="entry__date">2026.12.03</span>
+          <span class="entry__date">12.03</span>
           <span class="entry__time">16:47</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>せっかくお昼を控えめにしたのに、差し入れのクリスピー・クリーム・ドーナツを1つ食べてしまった。ダイエットは甘くない、ドーナツは甘いけど。</p>
       </div>
     </article>
     <article class="entry" id="entry-2026-12-03-1230">
-      <h2 class="entry__datetime">
+      <h3 class="entry__datetime">
         <time datetime="2026-12-03T12:30:00+09:00">
-          <span class="entry__date">2026.12.03</span>
+          <span class="entry__date">12.03</span>
           <span class="entry__time">12:30</span>
         </time>
-      </h2>
+      </h3>
       <div class="entry__body">
         <p>Figma → Codexで実装して公開。</p>
         <p>GPT-6.2 Astraの超高と中で作業したら、これだけで残り30%まで減ってしまった。以前のモデルはもっと余裕だった気がするけど、単にリセット祭りの最中だったから？</p>
