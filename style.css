@@ -290,12 +290,17 @@ p {
   .site-page {
     display: flex;
     flex-direction: column;
-    padding: var(--space) calc(40 * var(--unit)) calc(50.352 * var(--unit));
+    padding: var(--space) 0 calc(50.352 * var(--unit));
+  }
+
+  .site-header,
+  .entry-list {
+    width: auto;
+    margin-inline: calc(56 * var(--unit)) calc(24 * var(--unit));
   }
 
   .site-header {
     position: static;
-    width: 100%;
     max-height: none;
     margin-bottom: var(--space);
   }
@@ -372,10 +377,6 @@ p {
 
   .back-link + .year-menu [aria-current="page"] {
     padding-block: 0.05em;
-  }
-
-  .entry-list {
-    width: 100%;
   }
 
   .entry__date {
