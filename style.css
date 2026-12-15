@@ -237,6 +237,10 @@ p {
   margin-inline-end: -0.02em;
 }
 
+.entry__body p + p {
+  margin-block-start: 0.8em;
+}
+
 .entry__body ul {
   margin-block: 1em;
   padding-inline-start: 0;
