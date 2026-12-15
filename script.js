@@ -1,65 +1,61 @@
 (() => {
-  const logo = document.querySelector(".site-logo");
+  const header = document.querySelector(".site-header");
+  const logo = header.querySelector(".site-logo a");
+  const identity = logo.querySelector(".site-logo__identity");
+  const drift = logo.querySelector(".site-logo__drift");
+  const back = header.querySelector(".back-link");
   const mobile = window.matchMedia("(width < 768px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const parts = [
-    {
-      element: logo.querySelector(".site-logo__identity"),
-      initial: [-1.484, 96.928],
-      compact: [-1.09, 36.4135],
-      docked: [-178.5865, 142.092],
-      direction: -1,
-    },
-    {
-      element: logo.querySelector(".site-logo__drift"),
-      initial: [27.937, 124.275],
-      compact: [20.49, 56.473],
-      docked: [-180.31, 63.5135],
-      direction: 1,
-    },
-  ];
-  // 390px幅の3フレームで本文の先頭は 217.725px → 115px → 48px。
-  const compactAt = 102.725;
-  const dockedAt = 169.725;
-  function progress(value) {
-    const t = Math.max(0, Math.min(value, 1));
-    return t * t * (3 - 2 * t);
+
+  // 幅390pxの画面上端中央を原点とする。固定後は矢印を identity の真下に揃える。
+  const dockedAt = 160;
+  const dockedX = -178.5865;
+
+  function bezier(t, start, control1, control2, end) {
+    const u = 1 - t;
+    return u ** 3 * start + 3 * u ** 2 * t * control1
+      + 3 * u * t ** 2 * control2 + t ** 3 * end;
   }
 
+  let lastDistance;
   function updateLogo() {
-    logo.toggleAttribute("data-scroll-linked", mobile.matches);
     if (!mobile.matches) return;
 
-    // 現在のスクロール量をFigmaの390px幅に換算する。
-    const distance = window.scrollY * 390 / document.documentElement.clientWidth;
-    const shrink = reducedMotion.matches ? Number(distance >= compactAt) : progress(distance / compactAt);
-    const dock = reducedMotion.matches
-      ? Number(distance >= dockedAt)
-      : progress((distance - compactAt) / (dockedAt - compactAt));
+    const scroll = window.scrollY * 390 / document.documentElement.clientWidth;
+    let distance = Math.max(0, Math.min(scroll, dockedAt));
+    // アニメーションを省くときは、矢印に年メニューが届く前に切り替える。
+    if (reducedMotion.matches) distance = scroll < 40 ? 0 : dockedAt;
+    if (distance === lastDistance) return;
+    lastDistance = distance;
 
-    logo.style.setProperty("--logo-scale", 0.75 - 0.2 * shrink);
-    logo.style.setProperty("--logo-angle", `${-90 * dock}deg`);
+    // 移動・縮小・回転を同時に進め、動き始めと終わりを緩やかにする。
+    const progress = distance / dockedAt;
+    const t = progress * progress * (3 - 2 * progress);
+    logo.style.setProperty("--logo-scale", 0.75 - 0.2 * t);
+    logo.style.setProperty("--logo-angle", `${-90 * t}deg`);
 
-    // 回転の途中で文字が交差しないよう、互いの横方向の間隔を広げる。
-    const separation = 36 * Math.sin(Math.PI * dock);
-    const lift = 10 * Math.sin(Math.PI * Math.min(dock / 0.3, 1));
-    parts.forEach(({ element, initial, compact, docked, direction }) => {
-      const [initialX, initialY] = initial;
-      const x = initialX + (compact[0] - initialX) * shrink + (docked[0] - compact[0]) * dock;
-      const y = initialY + (compact[1] - initialY) * shrink + (docked[1] - compact[1]) * dock;
-      element.style.setProperty("--logo-x", x + separation * direction);
-      element.style.setProperty("--logo-y", y + lift * Math.min(direction, 0));
-    });
+    // drift は外側の弧を通り、回転中に identity と交差しないようにする。
+    identity.style.setProperty("--logo-x", bezier(t, -1.484, -20, -151, dockedX));
+    identity.style.setProperty("--logo-y", bezier(t, 96.928, 15, 89, 142.092));
+    drift.style.setProperty("--logo-x", bezier(t, 27.937, 7, -27, -180.31));
+    drift.style.setProperty("--logo-y", bezier(t, 124.275, 58, 22, 63.5135));
+
+    if (back) {
+      back.style.setProperty("--arrow-progress", t);
+      back.style.setProperty("--arrow-x", bezier(t, 0, -80, dockedX, dockedX));
+      back.style.setProperty("--arrow-y", bezier(t, 0, -100, -56, 12));
+    }
   }
 
-  function onScroll() {
-    if (mobile.matches) updateLogo();
+  function syncLayout() {
+    header.toggleAttribute("data-scroll-linked", mobile.matches);
+    updateLogo();
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", updateLogo);
-  window.addEventListener("pageshow", updateLogo);
-  mobile.addEventListener("change", updateLogo);
+  window.addEventListener("scroll", updateLogo, { passive: true });
+  window.addEventListener("resize", syncLayout);
+  window.addEventListener("pageshow", syncLayout);
+  mobile.addEventListener("change", syncLayout);
   reducedMotion.addEventListener("change", updateLogo);
-  updateLogo();
+  syncLayout();
 })();
