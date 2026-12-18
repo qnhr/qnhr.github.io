@@ -1,7 +1,7 @@
 :root {
   font-size: 62.5%;
   --background: #161616;
-  --foreground: #e8e8e8;
+  --foreground: #c0c0c0;
   --unit: 1px;
   --type-size: 1.6rem;
   --space: calc(80 * var(--unit));
