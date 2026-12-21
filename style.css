@@ -241,8 +241,15 @@ p {
   margin-block-start: 0.8em;
 }
 
-.entry__body a {
+.entry__body a,
+.entry__body a:link,
+.entry__body a:visited,
+.entry__body a:hover,
+.entry__body a:active {
   color: inherit;
+}
+
+.entry__body a {
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   transition: border-bottom-color 0.3s ease;
