@@ -241,6 +241,17 @@ p {
   margin-block-start: 0.8em;
 }
 
+.entry__body a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.entry__body a:hover {
+  border-bottom-color: transparent;
+}
+
 .entry__body ul {
   margin-block: 1em;
   padding-inline-start: 0;
