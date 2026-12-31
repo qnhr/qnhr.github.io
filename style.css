@@ -147,20 +147,21 @@ p {
   white-space: nowrap;
 }
 
+.year-menu a,
+.entry__body a {
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: border-bottom-color 0.3s ease;
+}
+
 .year-menu a {
   color: inherit;
-  text-decoration: none;
+  border-bottom-color: transparent;
   outline-offset: -1px;
 }
 
-@media (width >= 768px) {
-  .year-menu a {
-    border-bottom: 1px solid transparent;
-  }
-
-  .year-menu a:is(:hover, :focus-visible) {
-    border-bottom-color: currentColor;
-  }
+.year-menu a:is(:hover, :focus-visible) {
+  border-bottom-color: currentColor;
 }
 
 .back-link + .year-menu [aria-current="page"] {
@@ -252,12 +253,6 @@ p {
 .entry__body a:hover,
 .entry__body a:active {
   color: inherit;
-}
-
-.entry__body a {
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  transition: border-bottom-color 0.3s ease;
 }
 
 .entry__body a:hover {
@@ -395,11 +390,6 @@ p {
     overflow: visible;
     margin-top: calc(64 * var(--unit));
     margin-bottom: calc(var(--month-gap) - var(--space));
-  }
-
-  .year-menu a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 
   .back-link + .year-menu {
