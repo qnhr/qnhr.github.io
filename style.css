@@ -153,9 +153,14 @@ p {
   outline-offset: -1px;
 }
 
-.year-menu a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (width >= 768px) {
+  .year-menu a {
+    border-bottom: 1px solid transparent;
+  }
+
+  .year-menu a:is(:hover, :focus-visible) {
+    border-bottom-color: currentColor;
+  }
 }
 
 .back-link + .year-menu [aria-current="page"] {
@@ -390,6 +395,11 @@ p {
     overflow: visible;
     margin-top: calc(64 * var(--unit));
     margin-bottom: calc(var(--month-gap) - var(--space));
+  }
+
+  .year-menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .back-link + .year-menu {
