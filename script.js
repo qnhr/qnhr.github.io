@@ -28,6 +28,8 @@
   // 幅390pxの画面上端中央を原点とする。固定後は矢印を identity の真下に揃える。
   const dockedAt = 160;
   const dockedX = -178.5865;
+  const menuTravel = 310;
+  if (back) back.style.setProperty("--docked-x", dockedX);
 
   function bezier(t, start, control1, control2, end) {
     const u = 1 - t;
@@ -40,14 +42,21 @@
     if (!mobile.matches) return;
 
     const scroll = window.scrollY * 390 / document.documentElement.clientWidth;
-    let distance = Math.max(0, Math.min(scroll, dockedAt));
-    // アニメーションを省くときは、矢印に年メニューが届く前に切り替える。
-    if (reducedMotion.matches) distance = scroll < 40 ? 0 : dockedAt;
+    let distance = Math.max(0, Math.min(scroll, menuTravel));
+    // アニメーションを省くときは、左揃えの矢印に年号が重なる前に固定する。
+    if (reducedMotion.matches) {
+      const threshold = back ? 8 : 40;
+      distance = scroll < threshold ? 0 : menuTravel;
+    }
     if (distance === lastDistance) return;
     lastDistance = distance;
 
+    // ロゴと矢印が左端へ移る間は年号の上昇を緩め、月見出しが届く前に元の間隔に戻す。
+    const offset = distance < menuTravel ? 98 * Math.sin(Math.PI * distance / menuTravel) : 0;
+    header.style.setProperty("--year-offset", offset);
+
     // 移動・縮小・回転を同時に進め、動き始めと終わりを緩やかにする。
-    const progress = distance / dockedAt;
+    const progress = Math.min(distance / dockedAt, 1);
     const t = progress * progress * (3 - 2 * progress);
     logo.style.setProperty("--logo-scale", 0.75 - 0.2 * t);
     logo.style.setProperty("--logo-angle", `${-90 * t}deg`);
@@ -59,9 +68,10 @@
     drift.style.setProperty("--logo-y", bezier(t, 124.275, 58, 22, 63.5135));
 
     if (back) {
+      // 先に年号の左へ抜けてから、ロゴの下へ緩やかに降りる。
       back.style.setProperty("--arrow-progress", t);
-      back.style.setProperty("--arrow-x", bezier(t, 0, -80, dockedX, dockedX));
-      back.style.setProperty("--arrow-y", bezier(t, 0, -100, -56, 12));
+      back.style.setProperty("--arrow-slide", bezier(t, 0, 0.7, 1, 1));
+      back.style.setProperty("--arrow-y", bezier(t, 0, -20, 12, 46.5));
     }
   }
 
