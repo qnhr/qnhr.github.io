@@ -1,4 +1,22 @@
 (() => {
+  // 年別に移した記事と月見出しへの旧リンクを、年メニューにあるページへ引き継ぐ。
+  function redirectArchiveLink() {
+    const id = location.hash.slice(1);
+    if (!id || document.getElementById(id)) return;
+
+    const match = id.match(/^entry-(\d{4})-\d{2}-\d{2}-\d{4}(?:-\d+)?$/)
+      || id.match(/^(\d{4})-\d{2}$/);
+    if (!match) return;
+
+    const link = document.querySelector(`.year-menu a[href="./${match[1]}.html"]`);
+    if (link) location.replace(link.href + location.search + location.hash);
+  }
+
+  if (location.pathname.endsWith("/") || location.pathname.endsWith("/index.html")) {
+    redirectArchiveLink();
+    window.addEventListener("hashchange", redirectArchiveLink);
+  }
+
   const header = document.querySelector(".site-header");
   const logo = header.querySelector(".site-logo a");
   const identity = logo.querySelector(".site-logo__identity");
